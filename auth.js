@@ -73,9 +73,9 @@
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function hideScreens() { show(''); root.classList.remove('pub'); root.classList.add('ready'); }
-  function plain(d) { return JSON.stringify({ start: d && d.start, week: d && d.week, teacher: (d && d.teacher) || '', override: (d && d.override) || null }); }
-  function payload(d) { var o = { start: d.start, week: d.week }; if (d.teacher) o.teacher = d.teacher; if (d.override) o.override = d.override; return o; }
-  function setOf(row, d) { return { name: row.name, start: d.start, week: d.week, teacher: d.teacher, override: d.override }; }
+  function plain(d) { return JSON.stringify({ start: d && d.start, week: d && d.week, teacher: (d && d.teacher) || '', override: (d && d.override) || null, opts: (d && d.opts) || null, msgs: (d && d.msgs) || null }); }
+  function payload(d) { var o = { start: d.start, week: d.week }; if (d.teacher) o.teacher = d.teacher; if (d.override) o.override = d.override; if (!st.noOpts) { if (d.opts) o.opts = d.opts; if (d.msgs) o.msgs = d.msgs; } return o; }
+  function setOf(row, d) { return { name: row.name, start: d.start, week: d.week, teacher: d.teacher, override: d.override, opts: d.opts, msgs: d.msgs }; }
   function setSave(msg, warn) {
     var el = $('saveState'); if (!el) return;
     el.hidden = !msg; el.textContent = msg || ''; el.classList.toggle('warn', !!warn);
@@ -123,13 +123,21 @@
     var d = CLOCK.getData(), s = plain(d);
     if (s === st.last) { setSave('تم الحفظ ✓'); return; }
     lsSet('cc:class:' + st.cid, { id: st.cid, name: d.name, data: payload(d), local: true });
-    if (!navigator.onLine) { st.dirty = true; setSave('لا يوجد اتصال — سيُحفظ تلقائيًا عند عودته', true); return; }
+    if (!navigator.onLine) { st.dirty = true; setSave('لا يوجد اتصال — سيُحفظ تلقائيًا عند عودته', true); if (st.toastNext) { st.toastNext = false; toast('لا يوجد اتصال — سيُحفظ ويُرسل لباقي الأجهزة عند عودته'); } return; }
     try {
-      var r = await sb.from('classes').update({ data: payload(d) }).eq('id', st.cid);
+      var r = await sb.from('classes').update({ data: payload(d) }).eq('id', st.cid).select('id');
       if (r.error) throw r.error;
+      if (!r.data || !r.data.length) throw new Error('لا توجد صلاحية لتعديل هذا الصف');
       st.last = s; st.dirty = false; setSave('تم الحفظ ✓');
+      if (st.toastNext) { st.toastNext = false; toast('تم الحفظ ✓ — بتتحدّث باقي الأجهزة تلقائيًا'); }
     } catch (e) {
-      st.dirty = true; setSave('تعذّر الحفظ — سنعيد المحاولة', true);
+      var m = String((e && e.message) || e);
+      if (!st.noOpts && /invalid (opts|msgs|key)/i.test(m)) {          // قاعدة البيانات لم تُحدَّث بعد (update-v1.08.sql)
+        st.noOpts = true; setSave('شغّلي update-v1.09.sql في Supabase لمزامنة الخيارات والكلمات', true);
+        return push();
+      }
+      st.dirty = true; setSave('تعذّر الحفظ: ' + m.slice(0, 80), true);
+      if (st.toastNext) { st.toastNext = false; toast('تعذّر الحفظ: ' + m.slice(0, 80)); }
       clearTimeout(st.retry); st.retry = setTimeout(push, 20000);
     }
   }
@@ -137,7 +145,7 @@
     if (!st.cid) return;
     var d = CLOCK.getData();
     if (plain(d) === st.last) return;
-    st.dirty = true; setSave('جارٍ الحفظ…');
+    st.dirty = true; st.toastNext = true; setSave('جارٍ الحفظ…');
     clearTimeout(st.timer); st.timer = setTimeout(push, 900);
   };
   window.addEventListener('online', function () { if (st.dirty) push(); });
@@ -146,6 +154,7 @@
   /* ---------- live updates (principal edits show up on the class screen) ---------- */
   function applyRemote(row) {
     if (!row || !row.data || st.dirty) return;
+    if (CLOCK.isEditing()) { st.stale = true; return; }          // لا نقطع التعديل الجاري
     if (plain(row.data) === st.last) return;
     st.last = plain(row.data);
     CLOCK.setData(setOf(row, row.data));
@@ -155,15 +164,22 @@
   function subscribe(id) {
     unsubscribe();
     try {
-      st.chan = sb.channel('cls-' + id)
-        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'classes', filter: 'id=eq.' + id }, function (p) { applyRemote(p.new); })
-        .subscribe();
+      var ch = sb.channel('cls-' + id);
+      st.chan = ch;
+      ch.on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'classes', filter: 'id=eq.' + id }, function (p) { applyRemote(p.new); })
+        .subscribe(function (status) {
+          if (st.chan !== ch) return;
+          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+            setTimeout(function () { if (st.chan === ch && st.cid === id) subscribe(id); }, 5000);
+          }
+        });
     } catch (e) {}
     clearInterval(st.poll);
-    st.poll = setInterval(refetch, 5 * 60 * 1000);
+    st.poll = setInterval(refetch, 60 * 1000);                   // شبكة أمان إن تعطّل التحديث الفوري
   }
   function unsubscribe() {
-    if (st.chan) { try { sb.removeChannel(st.chan); } catch (e) {} st.chan = null; }
+    var c = st.chan; st.chan = null;
+    if (c) { try { sb.removeChannel(c); } catch (e) {} }
     clearInterval(st.poll);
   }
   async function refetch() {
@@ -174,6 +190,24 @@
     } catch (e) {}
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) refetch(); });
+  window.addEventListener('online', function () { refetch(); });
+  CLOCK.hook.onClose = function () { if (st.stale) { st.stale = false; refetch(); } };
+
+  /* ---------- سجل التعديلات المشترك بين الأجهزة ---------- */
+  CLOCK.hook.onLog = async function (entries) {
+    if (!st.cid || !st.profile || !navigator.onLine) return;
+    var who = st.profile.display_name || st.profile.username || '';
+    try {
+      await sb.from('class_log').insert(entries.map(function (e) { return { class_id: st.cid, at: new Date(e.t).toISOString(), who: who, txt: String(e.x).slice(0, 300) }; }));
+    } catch (e) {}
+  };
+  CLOCK.hook.fetchLog = async function () {
+    if (!st.cid || !navigator.onLine) return null;
+    try {
+      var r = await sb.from('class_log').select('at,who,txt').eq('class_id', st.cid).order('at', { ascending: false }).limit(300);
+      return r.error ? null : r.data;
+    } catch (e) { return null; }
+  };
 
   /* ---------- screens ---------- */
   function setChrome() {

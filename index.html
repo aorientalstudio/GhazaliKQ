@@ -26,7 +26,30 @@
 :root{--ink:#293453;--muted:#77819c;--line:#e8eafa;--panel:#ffffffd9;--purple:#8474db;--purple-d:#7466d4;--shadow:0 15px 45px #717aa51c;color-scheme:light}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:#f7f9ff;color:var(--ink);font:600 16px/1.35 'Baloo Bhaijaan 2',Tahoma,'Segoe UI',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+@font-face{font-family:'CC Cairo';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/cairo-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:'CC Cairo';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/cairo-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'CC Cairo';font-style:normal;font-display:swap;font-weight:800 900;src:url(fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:'CC Cairo';font-style:normal;font-display:swap;font-weight:800 900;src:url(fonts/cairo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'CC Tajawal';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/tajawal-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:'CC Tajawal';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/tajawal-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'CC Tajawal';font-style:normal;font-display:swap;font-weight:800 900;src:url(fonts/tajawal-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:'CC Tajawal';font-style:normal;font-display:swap;font-weight:800 900;src:url(fonts/tajawal-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ff:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',system-ui,sans-serif}
+html[data-font=cairo]{--ff:'CC Cairo',Tahoma,'Segoe UI',system-ui,sans-serif}
+html[data-font=tajawal]{--ff:'CC Tajawal',Tahoma,'Segoe UI',system-ui,sans-serif}
+html[data-font=arial]{--ff:Arial,'Helvetica Neue',Helvetica,'Noto Sans Arabic','Noto Sans',sans-serif}
+html[data-font=tahoma]{--ff:Tahoma,'Segoe UI',Arial,'Noto Sans Arabic',sans-serif}
+html[data-font=segoe]{--ff:'Segoe UI',system-ui,-apple-system,Roboto,'Noto Sans Arabic',sans-serif}
+html[data-font=naskh]{--ff:'Traditional Arabic','Simplified Arabic','Noto Naskh Arabic','Droid Arabic Naskh',serif}
+html[data-font=arial] body,html[data-font=tahoma] body,html[data-font=segoe] body,html[data-font=naskh] body{font-weight:700}
+html[data-font=naskh] body{font-size:18px}
+.fontlist{display:grid;gap:10px;margin:8px 0 0}
+.fopt{display:flex;align-items:center;justify-content:space-between;gap:14px;border:2px solid #e6e9f7;background:#fff;border-radius:16px;padding:10px 16px;text-align:start;cursor:pointer}
+.fopt[aria-checked=true]{border-color:#7466d4;background:#f4f1ff;box-shadow:0 6px 16px #7466d426}
+.fopt .fn{font-size:14px;color:#7a829b;font-family:system-ui,Arial,sans-serif;font-weight:700;white-space:nowrap}
+.fopt .fs{font-size:clamp(20px,3.4vmin,30px);color:#2d3358;font-weight:800;line-height:1.5;white-space:nowrap}
+.fopt .fs b{direction:ltr;unicode-bidi:isolate;margin-inline-start:12px}
+body{margin:0;background:#f7f9ff;color:var(--ink);font:600 16px/1.35 var(--ff);-webkit-text-size-adjust:100%}
 body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 8% 4%,#ffdfeca8,transparent 35%),radial-gradient(ellipse at 94% 10%,#cdddffb5,transparent 36%),radial-gradient(ellipse at 40% 95%,#d6f7e9b0,transparent 37%),linear-gradient(145deg,#fafbff,#f2f5ff)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -81,10 +104,20 @@ body.demo .demo-bar{display:flex}
 @media (max-height:900px){.clock-title{display:none}.clock-head{justify-content:center}}
 .clock-wrap{min-height:0;min-width:0;display:grid;place-items:center}
 .clock-face{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 24px #8c90bb22)}
-.clock-below{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
-.digital{display:none;font-size:clamp(20px,3.6vmin,32px);font-weight:800;direction:ltr;background:#f2f2ff;padding:0 18px;border-radius:16px;color:#6c60b1;font-variant-numeric:tabular-nums}
-body.show-digital .digital{display:inline-block}
-.date{color:#6c60b1;font-size:clamp(20px,3.8vmin,36px);font-weight:800;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;letter-spacing:1px}
+/* v1.09: side cards (day + digital time on the right, Hijri date on the left) */
+.clock-card{grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"head head" "day hij" "wrap wrap"}
+.clock-head{grid-area:head}.side-r{grid-area:day}.side-l{grid-area:hij}.clock-wrap{grid-area:wrap}
+.side{display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.6vmin,18px);min-width:0}
+.sc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(1px,.4vmin,5px);background:linear-gradient(160deg,#fcfbff,#efecff);border-radius:clamp(16px,2.8vmin,30px);padding:clamp(8px,1.7vmin,20px) clamp(8px,1.3vmin,16px);color:#6c60b1;line-height:1.15;box-shadow:inset 0 0 0 2px #e3defa,0 8px 20px #8a80c81f;overflow-wrap:anywhere}
+.sc-k{font-size:clamp(11px,1.6vmin,17px);font-weight:700;color:#a199d8}
+.hijri b{font-size:clamp(36px,8.4vmin,98px);font-weight:800;line-height:1;direction:ltr;font-variant-numeric:tabular-nums}
+.hijri #hMonth{font-size:clamp(18px,3.3vmin,40px);font-weight:800}
+.hijri #hYear{font-size:clamp(14px,2.4vmin,28px);font-weight:700;color:#8b82cf}
+.dayc b{white-space:nowrap;font-size:clamp(24px,4.3vmin,52px);font-weight:800}
+.dig{display:none;background:linear-gradient(160deg,#ffffff,#f1eefe)}
+body.show-digital .dig{display:flex}
+.dig b{white-space:nowrap;font-size:clamp(30px,5.7vmin,70px);font-weight:800;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;color:#3f4676;letter-spacing:1px;line-height:1.05}
+.dig small{font-size:clamp(14px,2.4vmin,28px);font-weight:800;color:#7466d4}
 
 /* now + next */
 .right{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(10px,1.6vmin,17px);min-height:0;min-width:0}
@@ -99,7 +132,7 @@ body.show-digital .digital{display:inline-block}
 .subject-info{min-width:0;flex:1}
 .subject-info h2{font-size:clamp(34px,9.2vmin,100px);line-height:1.15;margin:6px 0 4px;font-weight:800;overflow-wrap:normal;text-wrap:balance}
 .subject-info p{color:#808aa3;font-size:clamp(16px,2.6vmin,26px);margin:0}
-.illustration{position:relative;flex-shrink:0;height:100%;max-height:clamp(120px,30vmin,290px);aspect-ratio:1;display:grid;place-items:center}
+.illustration{position:relative;flex-shrink:0;height:100%;max-height:clamp(130px,34vmin,330px);aspect-ratio:1;display:grid;place-items:center}
 .illustration:before{content:'';position:absolute;inset:12%;border-radius:36%;background:linear-gradient(150deg,#fff9,#ffffff30);box-shadow:inset 0 0 0 2px #fff9;transform:rotate(-9deg)}
 .hero{position:relative;width:80%;height:80%;display:grid;place-items:center;filter:drop-shadow(0 10px 8px #68709024)}
 .hero svg{width:100%;height:100%}
@@ -117,7 +150,7 @@ body.show-digital .digital{display:inline-block}
 
 .next{--na:#b9adeb;--nb:#f1efff;display:flex;align-items:center;gap:15px;padding:clamp(8px,1.6vmin,17px) clamp(14px,2.2vmin,22px);min-height:clamp(66px,11vmin,104px);transition:box-shadow .4s}
 .right.soon .next{box-shadow:0 0 0 4px var(--na),var(--shadow)}
-.next-ico{width:clamp(46px,8.6vmin,72px);aspect-ratio:1;border-radius:21px;background:var(--nb);display:grid;place-items:center;flex-shrink:0}
+.next-ico{width:clamp(54px,10.4vmin,88px);aspect-ratio:1;border-radius:21px;background:var(--nb);display:grid;place-items:center;flex-shrink:0}
 .next-ico svg{width:80%;height:80%}
 .next-copy{flex:1;min-width:0}
 .next small{display:block;color:#9aa1b3;font-size:clamp(13px,2vmin,15px);line-height:1.2}
@@ -134,10 +167,10 @@ body.show-digital .next-time:not(:empty){display:block}
 .lessons{display:flex;gap:clamp(6px,1vmin,12px);align-items:stretch}
 .lesson{position:relative;flex:1 1 0;min-width:0;border-radius:clamp(14px,2.4vmin,23px);border:2px solid transparent;background:#f8f9ff;padding:clamp(5px,1vmin,13px) clamp(3px,.6vmin,8px) clamp(4px,.9vmin,11px);text-align:center;transition:transform .25s,opacity .25s}
 .lesson.short{flex:.62 1 0}
-.lesson-icon{width:clamp(28px,5vmin,60px);aspect-ratio:1;background:var(--t,#ebe8ff);border-radius:clamp(11px,2.2vmin,25px);margin:0 auto clamp(4px,.8vmin,8px);display:grid;place-items:center}
+.lesson-icon{width:clamp(34px,6.4vmin,78px);aspect-ratio:1;background:var(--t,#ebe8ff);border-radius:clamp(11px,2.2vmin,25px);margin:0 auto clamp(4px,.8vmin,8px);display:grid;place-items:center}
 .lesson-icon svg{width:80%;height:80%;filter:drop-shadow(0 4px 5px #34406414)}
-.lesson.short .lesson-icon{width:clamp(24px,4.4vmin,46px)}
-.lesson-name{font-weight:800;font-size:clamp(12px,1.95vmin,19px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lesson.short .lesson-icon{width:clamp(30px,5.4vmin,62px)}
+.lesson-name{font-weight:800;font-size:clamp(13px,2.15vmin,22px);line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .lesson.short .lesson-name{font-size:clamp(11px,1.7vmin,16px)}
 .lesson-time{display:none;font-size:clamp(11px,1.6vmin,14px);direction:ltr;color:#9da5b8;margin-top:4px}
 body.show-digital .lesson-time{display:block}
@@ -163,7 +196,6 @@ body.show-digital .lesson-time{display:block}
   .app{height:auto;min-height:100%;display:flex;flex-direction:column}
   .grid{grid-template-columns:1fr}
   .clock-wrap{width:100%;max-width:520px;margin:0 auto}
-  .clock-card{display:block}
   .clock-head{margin-bottom:6px}
   .clock-face{height:auto}
   .now{min-height:260px}
@@ -204,6 +236,14 @@ body.show-digital .lesson-time{display:block}
 .modal h2{margin:0;font-size:26px}
 .modal .sub{margin:2px 0 8px;color:#8991a9;font-size:15px}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.xbtn{font-size:18px;font-weight:800;padding:6px 14px;color:#c45a6e;background:#fff0f2;border-color:#fde0e5}
+.msgbox{width:100%;min-height:110px;font:inherit;font-size:16px;line-height:1.6;padding:10px 12px;border-radius:14px;border:1px solid #e2e6f2;background:#fff;resize:vertical}
+.hbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#undoBtn:disabled{opacity:.4;cursor:default}
+.logrow{display:grid;grid-template-columns:auto auto 1fr;gap:6px 14px;align-items:baseline;padding:8px 4px;border-bottom:1px solid #eef0f8}
+.logrow time{direction:ltr;font-weight:800;color:#6c60b1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.logrow .lg-x{color:#39415d;font-weight:700}.logrow .lg-p{color:#c47a1c;font-size:13px;font-weight:800}
+#cfmDlg{width:min(460px,92vw)}#cfmDlg ul{text-align:right;margin:8px 0;padding-inline-start:20px;color:#39415d;font-weight:700;font-size:15px}
 .sec{padding:14px 0;border-top:1px solid var(--line)}
 .sec h3{margin:0 0 8px;font-size:19px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -289,21 +329,69 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 .savestate{font-size:14px;font-weight:800;color:#3a9a6a;margin:6px 0 0}
 .savestate.warn{color:#c47a1c}
 
-/* v1.03: big clock fills the card; date (left) and digital time (right) sit in the top corners */
-@media (min-aspect-ratio:1/1) and (min-width:821px){
-  .clock-card,html.pub .clock-card{position:relative;display:block;padding:0}
-  .clock-card .clock-wrap,html.pub .clock-card .clock-wrap{position:absolute;inset:6px;display:grid;place-items:center}
-  html.pub .clock-face,.clock-face{position:static;width:100%;height:100%}
-  .clock-card .clock-head{position:absolute;top:clamp(8px,1.6vmin,18px);right:clamp(10px,2vmin,22px);left:clamp(10px,2vmin,22px);z-index:2;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:nowrap}
-  .clock-card .clock-head>div:first-child{display:none}
-  .clock-below{display:contents}
-  .clock-card .digital{order:0;font-size:clamp(24px,4.9vmin,62px);padding:0 .35em;border-radius:.4em;line-height:1.35}
-  .clock-card .date{order:1;font-size:clamp(24px,4.9vmin,62px);line-height:1.35}
+/* v1.09: wide screens (TV): clock in the middle, side columns at its two sides */
+@media (min-aspect-ratio:3/2) and (min-width:900px){
+  html:not(.pub) .grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  html:not(.pub) .footer{display:none}
+  html:not(.pub) .clock-card{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-template-areas:"day wrap hij";align-items:center;column-gap:clamp(8px,1.4vmin,18px)}
+  html:not(.pub) .clock-card .clock-head{display:none}
+  html:not(.pub) .clock-wrap{height:100%;width:auto;aspect-ratio:1/1;max-height:100%;position:relative}
+  html:not(.pub) .clock-face{position:absolute;inset:0;width:100%;height:100%}
 }
 
+
+/* v1.10: wide screens — use all the space, bigger everything */
+@media (min-aspect-ratio:3/2) and (min-width:900px){
+  html:not(.pub) .app{max-width:none;padding:clamp(8px,1.2vmin,20px) clamp(14px,2vmin,36px);gap:clamp(6px,1vmin,14px)}
+  html:not(.pub) .logo-tile{height:clamp(60px,8.6vmin,100px);padding:4px}
+  html:not(.pub) .brand h1{font-size:clamp(22px,4.3vmin,50px);line-height:1.2}
+  html:not(.pub) .eyebrow{font-size:clamp(12px,2vmin,20px);margin-bottom:0}
+  html:not(.pub) .brand .teacher-badge b{font-size:clamp(18px,3.4vmin,42px)}
+  html:not(.pub) .hcredit .credit img{width:clamp(36px,5.8vmin,64px);height:clamp(36px,5.8vmin,64px)}
+  html:not(.pub) .hcredit .credit b{font-size:clamp(14px,2.3vmin,24px)}
+  html:not(.pub) .grid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+  html:not(.pub) .clock-card{column-gap:clamp(6px,1vmin,14px);padding:clamp(4px,.8vmin,12px)}
+  html:not(.pub) .sc{padding:clamp(10px,2vmin,26px) clamp(8px,1.4vmin,20px)}
+  html:not(.pub) .sc-k{font-size:clamp(13px,2.1vmin,24px)}
+  html:not(.pub) .hijri b{font-size:clamp(40px,10.2vmin,128px)}
+  html:not(.pub) .hijri #hMonth{font-size:clamp(20px,4.2vmin,54px)}
+  html:not(.pub) .hijri #hYear{font-size:clamp(15px,3vmin,38px)}
+  html:not(.pub) .dayc b{font-size:clamp(26px,5.4vmin,70px)}
+  html:not(.pub) .dig b{font-size:clamp(32px,7.2vmin,96px)}
+  html:not(.pub) .dig small{font-size:clamp(16px,3vmin,38px)}
+  html:not(.pub) .now{padding:clamp(14px,2.4vmin,34px)}
+  html:not(.pub) .tag{font-size:clamp(15px,2.6vmin,28px);padding:5px 18px}
+  html:not(.pub) .now-time{font-size:clamp(15px,2.6vmin,28px)}
+  html:not(.pub) .subject-info h2{font-size:clamp(40px,11.4vmin,150px)}
+  html:not(.pub) .subject-info p{font-size:clamp(17px,3.3vmin,42px)}
+  html:not(.pub) .illustration{max-height:clamp(140px,42vmin,440px)}
+  html:not(.pub) .remaining{font-size:clamp(15px,2.9vmin,32px)}
+  html:not(.pub) .bar{height:clamp(12px,2.2vmin,24px)}
+  html:not(.pub) .next{min-height:clamp(72px,13vmin,150px);gap:clamp(12px,1.8vmin,24px)}
+  html:not(.pub) .next-ico{width:clamp(58px,12vmin,130px)}
+  html:not(.pub) .next small{font-size:clamp(14px,2.5vmin,28px)}
+  html:not(.pub) .next strong{font-size:clamp(22px,4.8vmin,58px)}
+  html:not(.pub) .next-time{font-size:clamp(15px,2.6vmin,28px)}
+  html:not(.pub) .schedule-head{display:none}
+  html:not(.pub) .schedule-head h3{font-size:clamp(18px,3vmin,34px)}
+  html:not(.pub) .schedule-head span{display:none}
+  html:not(.pub) .lesson-icon{width:clamp(40px,8.6vmin,110px)}
+  html:not(.pub) .lesson.short .lesson-icon{width:clamp(36px,7.2vmin,92px)}
+  html:not(.pub) .lesson-name{font-size:clamp(14px,2.9vmin,36px)}
+  html:not(.pub) .lesson.short .lesson-name{font-size:clamp(12px,2.3vmin,28px)}
+  html:not(.pub) .lesson-time{font-size:clamp(11px,2vmin,24px)}
+  html:not(.pub) .current-label{font-size:clamp(11px,1.9vmin,22px)}
+  html:not(.pub) .lesson.done:after{width:clamp(20px,3.6vmin,40px)}
+}
 [hidden]{display:none!important}
 .nav-stack{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:12px}
 .nav-stack>.days{grid-column:2}
+#days{display:none!important}
+@media (max-width:1500px) and (min-aspect-ratio:3/2){.top-tools{gap:6px}.top-tools .soft-btn{padding:6px 10px;font-size:13px}.top-tools .status{font-size:13px;padding:6px 10px}}
+.nav-stack:empty,.nav-stack{row-gap:0}
+.brand .tb-wrap{margin-top:clamp(2px,.6vmin,8px)}
+.brand .teacher-badge b{font-size:clamp(18px,3.1vmin,38px)}
+.brand .teacher-badge{padding:0 14px}
 .nav-stack>.daynote,.nav-stack>.demo-bar{grid-column:1/-1}
 .tb-wrap{grid-column:1;justify-self:start;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .teacher-badge{display:inline-flex;align-items:baseline;gap:10px;background:#fff;border:1px solid #e6e9f7;border-radius:18px;padding:2px 16px;box-shadow:0 6px 18px #7580af14;line-height:1.3;max-width:100%}
@@ -328,11 +416,13 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
       <div>
         <div class="eyebrow">يوم جميل مليء بالتعلّم والاكتشاف</div>
         <h1>ساعة الأوائل مدرسة الغزالي</h1>
+        <div class="tb-wrap" id="tbWrap" hidden><div class="teacher-badge" id="teacherBadge" hidden><span class="tb-l">المربّية</span><b id="teacherName"></b></div><span class="ev-badge" id="evBadge" hidden>⚡ جدول فعالية اليوم</span></div>
       </div>
     </div>
     <div class="top-tools">
       <span class="status"><i></i><span id="clsName">الصف الأول</span></span>
       <button class="soft-btn" id="demoBtn" type="button">▶ تجربة الوقت</button>
+      <button class="soft-btn" id="fontBtn" type="button">Aa نوع الخط</button>
       <button class="soft-btn" id="fsBtn" type="button">⛶ ملء الشاشة</button>
       <button class="soft-btn" id="setBtn" type="button">⚙ إعدادات المعلّمة</button>
       <button class="soft-btn" id="allBtn" type="button" hidden>◧ كل الصفوف</button>
@@ -343,7 +433,6 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
   </header>
 
   <div class="nav-stack">
-    <div class="tb-wrap" id="tbWrap" hidden><div class="teacher-badge" id="teacherBadge" hidden><span class="tb-l">المربّية</span><b id="teacherName"></b></div><span class="ev-badge" id="evBadge" hidden>⚡ جدول فعالية اليوم</span></div>
     <nav id="days" class="days" aria-label="أيام الدراسة"></nav>
     <p class="daynote" id="dayNote" hidden></p>
     <div class="demo-bar" id="demoBar">
@@ -357,29 +446,33 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 
   <div class="grid">
     <section class="clock-card glass">
-      <div class="clock-head">
-        <div><div class="section-kicker">نتعلّم الوقت معًا</div><div class="clock-title">كم الساعة الآن؟</div></div>
-        <div class="clock-below"><span id="digital" class="digital">08:00</span><span id="todayDate" class="date"></span></div>
-      </div>
+      <div class="clock-head"><div><div class="section-kicker">نتعلّم الوقت معًا</div><div class="clock-title">كم الساعة الآن؟</div></div></div>
+      <aside class="side side-r" aria-label="اليوم والوقت">
+        <div class="sc dayc"><small class="sc-k">اليوم</small><b id="dayName"></b></div>
+        <div class="sc dig" id="digital"><b id="digitalT">08:00</b><small id="digitalP"></small></div>
+      </aside>
       <div class="clock-wrap">
-        <svg class="clock-face" viewBox="-306 -306 612 612" role="img" aria-label="ساعة عقارب وحولها حلقة ملوّنة بحصص اليوم">
+        <svg class="clock-face" viewBox="-304 -304 608 608" role="img" aria-label="ساعة عقارب وحولها حلقة ملوّنة بحصص اليوم">
           <defs>
             <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eeeaff"/><stop offset="1" stop-color="#c7cbf7"/></linearGradient>
           </defs>
-          <circle r="263" fill="none" stroke="#e9ebfa" stroke-width="54"/>
+          <circle r="266" fill="none" stroke="#e9ebfa" stroke-width="56"/>
           <g id="segs"></g>
-          <circle r="226" fill="url(#rim)"/>
-          <circle r="214" fill="#fff"/>
-          <circle r="200" fill="#fcfcff" stroke="#eff0fc" stroke-width="2"/>
+          <circle r="239" fill="url(#rim)"/>
+          <circle r="229" fill="#fff"/>
+          <circle r="219" fill="#fcfcff" stroke="#eff0fc" stroke-width="2"/>
           <g id="marks"></g>
           <g id="numbers"></g>
-          <g id="ptr"><path d="M0 -291 L-13 -304 L13 -304Z" fill="#535b8c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
-          <g id="hHand"><line x1="0" y1="20" x2="0" y2="-126" stroke="#535b8c" stroke-width="18" stroke-linecap="round"/></g>
-          <g id="mHand"><line x1="0" y1="24" x2="0" y2="-176" stroke="#8174d5" stroke-width="12" stroke-linecap="round"/></g>
-          <g id="sHand"><line x1="0" y1="30" x2="0" y2="-187" stroke="#eea7ac" stroke-width="3.5" stroke-linecap="round"/></g>
-          <circle r="14" fill="#8174d5"/><circle r="5.5" fill="#fff"/>
+          <g id="ptr"><path d="M0 -296 L-12 -304 L12 -304Z" fill="#535b8c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+          <g id="hHand"><line x1="0" y1="26" x2="0" y2="-116" stroke="#3f4676" stroke-width="25" stroke-linecap="round"/></g>
+          <g id="mHand"><line x1="0" y1="30" x2="0" y2="-188" stroke="#7466d4" stroke-width="16" stroke-linecap="round"/></g>
+          <g id="sHand"><line x1="0" y1="36" x2="0" y2="-200" stroke="#e9868e" stroke-width="4" stroke-linecap="round"/></g>
+          <circle r="17" fill="#7466d4"/><circle r="6.5" fill="#fff"/>
         </svg>
       </div>
+      <aside class="side side-l" aria-label="التاريخ الهجري">
+        <div class="sc hijri"><small class="sc-k">التاريخ الهجري</small><b id="hDay"></b><span id="hMonth"></span><small id="hYear"></small></div>
+      </aside>
     </section>
 
     <div class="right" id="right">
@@ -433,9 +526,9 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
     <div class="modal-head">
       <div>
         <h2>إعدادات المعلّمة</h2>
-        <p class="sub">كل التغييرات بتنحفظ تلقائيًا على هذا الجهاز.</p>
+        <p class="sub">اضغطي «حفظ» لحفظ التعديلات، أو ✕ للخروج بدون حفظ.</p>
       </div>
-      <button class="primary" id="dlgClose" type="button">تمام</button>
+      <div class="hbtns"><button class="mini" id="undoBtn" type="button" disabled>↶ Undo</button><button class="mini" id="logBtn" type="button">Log</button><button class="primary" id="dlgSave" type="button">حفظ</button><button class="mini xbtn" id="dlgClose" type="button" aria-label="إغلاق بدون حفظ">✕</button></div>
     </div>
 
     <div class="sec">
@@ -500,8 +593,28 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
         <label class="lbl"><input type="checkbox" id="optDigital"> إظهار الوقت بالأرقام</label>
       </div>
     </div>
+
+    <div class="sec" id="msgSec">
+      <h3>الكلمات التشجيعية والتفاعلية</h3>
+      <p class="help">اختاري المناسبة، عدّلي العنوان والجمل (جملة في كل سطر). بتظهر الجمل بشكل عشوائي على الشاشة.</p>
+      <div class="ctl">
+        <label class="lbl">المناسبة <select id="msgKind"></select></label>
+        <label class="lbl">العنوان <input type="text" id="msgTitle" maxlength="40"></label>
+      </div>
+      <div class="ctl" style="margin-top:8px"><textarea class="msgbox" id="msgText" rows="5" maxlength="1200" aria-label="الجمل التشجيعية"></textarea></div>
+      <div class="ctl" style="margin-top:8px">
+        <button class="mini" id="msgPreview" type="button">▶ معاينة</button>
+        <button class="mini" id="msgReset" type="button">استرجاع الجمل الأصلية لهذه المناسبة</button>
+      </div>
+      <p class="help" id="msgHint"></p>
+    </div>
   </div>
 </dialog>
+
+<dialog class="modal" id="cfmDlg"><div class="modal-in" style="text-align:center"><h2>حفظ التعديلات؟</h2><p class="sub" id="cfmSub"></p><ul id="cfmList"></ul><div class="ctl" style="justify-content:center;gap:12px;margin-top:12px"><button class="primary" id="cfmYes" type="button">نعم</button><button class="mini" id="cfmNo" type="button">لا</button></div></div></dialog>
+
+<dialog class="modal" id="fontDlg"><div class="modal-in"><div class="modal-head"><h2>نوع الخط · Font</h2><button class="primary" id="fontClose" type="button">OK</button></div><p class="sub">اختاري الخط الأوضح لعينيك. يُحفظ على هذا الجهاز.</p><div class="fontlist" id="fontList" role="radiogroup"></div></div></dialog>
+<dialog class="modal" id="logDlg"><div class="modal-in"><div class="modal-head"><h2>Log</h2><button class="primary" id="logClose" type="button">OK</button></div><p class="sub">سجل التعديلات: التاريخ والساعة.</p><div id="logList"></div></div></dialog>
 
 <div class="install" id="install" role="dialog" aria-modal="true" aria-labelledby="installT">
   <div class="install-card">
